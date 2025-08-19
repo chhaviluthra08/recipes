@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe</title>
+    <link rel = "stylesheet" href = "style.css">
+    <!--fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <h1 style = "color:rgb(55, 36, 24); text-align:center; font-weight:bold;">RECIPE BOOK</h1>
+    <div class="search-wrapper">
+        <input type = "search" id = "search" placeholder="Search a recipe" data-search>
+    </div>
+    <div class="recipe-cards">
+        <div class="card">
+            <div class="header">Cake</div>
+            <div class="recipe-img"><img src = "img/cake.jpg"></div>
+            <div class="body">A cake is a baked dessert, typically sweet, made from flour, sugar, and other ingredients like eggs, butter, and flavoring.</div>
+            <div><a href ="menu/cake.html" class="button-class">View Recipe</a></div>
+        </div>
+        <div class="card">
+            <div class="header">Brownie</div>
+            <div class="recipe-img"><img src = "img/brownie.jpg"></div>
+            <div class="body">A brownie is a rich, chocolatey baked treat, often described as a cross between a cake and a cookie.</div>
+            <div><a href ="menu/brownie.html" class="button-class">View Recipe</a></div>
+        </div>
+        <div class="card">
+            <div class="header">Cookie</div>
+            <div class="recipe-img"><img src = "img/cookie.jpg"></div>
+            <div class="body">Cookies, as a baked good, are typically small, flat, sweet treats made with flour, sugar, and fat, often with added ingredients like chocolate chips, nuts, or dried fruit.</div>
+            <div><a href ="menu/cookie.html" class="button-class">View Recipe</a></div>
+        </div>
+    </div>
+<script>
+const searchInput = document.querySelector("[data-search]");
+    const cards = document.querySelectorAll(".card");
+
+    searchInput.addEventListener("input", (e) => {
+      const value = e.target.value.trim().toLowerCase();
+
+      cards.forEach((card) => {
+        const headerEl = card.querySelector(".header");
+        const name = (headerEl?.textContent || "").toLowerCase();
+        const isVisible = name.includes(value);
+        card.classList.toggle("hide", !isVisible);
+      });
+    });
+
+</script>    
+</body>
+</html>
